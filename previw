@@ -1,0 +1,95 @@
+def menu():
+    chose = int(input("Selecione a margem de lucro desejada para efetuarmos o cálculo:" \
+    "[1] para 60% (recomendado)| [2] para 80% (recomendado para pequenos negócios)| [3] para 100%| [4] para margem específica: "))
+
+    if chose == 1:
+        lucro = totaligredientes * 0.60
+        preco_justo = totaligredientes + lucro
+
+        if serviço == "S":
+            preco_justo = preco_justo + frete
+        
+        if delivery_comission == "S":
+            preco_justo = preco_justo + delivery_value
+
+        print(f"Com a meta de 60%, o lucro é de:  {lucro:.2f} R$")
+
+        print(f"O preço ideal para uma pizza visando 60% de lucro é {preco_justo:.2f} R$")
+
+    elif chose == 2:
+        lucro = totaligredientes * 0.80
+        preco_justo = totaligredientes + lucro
+
+        if serviço == "S":
+            preco_justo = preco_justo + frete
+
+        if delivery_comission == "S":
+            preco_justo = preco_justo + delivery_value
+        
+        print(f"Com a meta de 80%, o lucro é de:  {lucro:.2f} R$")
+
+        print(f"O preço ideal para uma pizza visando 80% de lucro é {preco_justo:.2f} R$")
+
+    elif chose == 3:
+        lucro = totaligredientes * 1
+        preco_justo = totaligredientes + lucro
+
+        if serviço == "S":
+            preco_justo = preco_justo + frete
+
+        if delivery_comission == "S":
+            preco_justo = preco_justo + delivery_value
+        
+        print(f"Com a meta de 100%, o lucro é de:  {lucro:.2f} R$")
+
+        print(f"O preço ideal para uma pizza visando 100% de lucro é {preco_justo:.2f} R$")
+
+    elif chose == 4:
+         margem_personalizada = int(input("Insira a margem de lucro desejada em porcentagem (%): "))
+         NovaMargem = margem_personalizada / 100
+         lucro = totaligredientes * NovaMargem
+         preco_justo = totaligredientes + lucro
+
+         if serviço == "S":
+            preco_justo = preco_justo + frete
+
+         if delivery_comission == "S":
+            preco_justo = preco_justo + delivery_value
+
+
+         print (f"Com a meta de {margem_personalizada}, o lucro é de: {lucro:.2f} R$")
+
+         print(f"O preço ideal para uma pizza visando {margem_personalizada}% de lucro é {preco_justo:.2f} R$")
+         
+         if margem_personalizada > 120:
+             print (f"Não é uma margem realista, recomendamos abaixar a margem para os parâmetros de merado. ")
+        
+            
+
+
+totaligredientes = 0
+ningredientes = int(input("Para começarmos, digite a quantidade de ingredientes que será calculada e seus valores: "))
+for c in range(0, ningredientes):
+    ingredientes = float(input(f"Digite os valores do {c+1}º ingrediente para realizar a soma: "))
+    totaligredientes += ingredientes       
+
+
+print(f" A soma dos ingredientes é de {totaligredientes:.2f} R$ reais")
+
+
+serviço = input("O serviço incluí taxa de entrega? [S]| [N]").upper()
+
+if serviço == "S":
+    frete = float(input("Digite o valor da taxa de entrega: "))
+
+delivery_comission = input("O serviço possuí taxa de comissão para o(a) entregador(a)  [S]| [N]").upper()
+
+if delivery_comission == "S":
+    delivery_value = float(input("Digite o valor da taxa de comissão: "))
+
+
+menu()
+
+
+
+    
